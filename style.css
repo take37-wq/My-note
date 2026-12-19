@@ -2,3 +2,10 @@
 /* Dark theme tokens */
 [data-theme="dark"]{color-scheme:dark;--bg:#242426;--sidebar:#202022;--list:#252527;--editor:#252527;--text:#ededf0;--muted:#929298;--line:#39393d;--hover:#353539;--selected:#3a3a3f;--input:#36363a;--accent-soft:#493b22;--shadow:0 8px 30px #0005}
 [data-theme="dark"] .traffic-lights{opacity:.82}[hidden]{display:none!important}
+.memo-content {
+  height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
