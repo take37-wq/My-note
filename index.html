@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ブラウザ内に安全に保存できる、macOS風のデスクトップメモアプリ">
+  <title>メモ — Desktop Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="メモのナビゲーション">
+      <div class="sidebar-top">
+        <div class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="brand-row"><span class="brand-icon">▤</span><span class="brand-name">メモ</span></div>
+        <div class="sidebar-actions">
+          <button class="icon-button" id="sidebarNewNote" title="新規メモ (⌘N / Ctrl+N)" aria-label="新規メモ">＋</button>
+          <button class="icon-button" id="newFolderButton" title="新規フォルダ" aria-label="新規フォルダ">▱</button>
+          <button class="icon-button" id="sidebarToggle" title="サイドバーを折りたたむ" aria-label="サイドバーを折りたたむ">◧</button>
+        </div>
+      </div>
+      <nav class="nav-section standard-nav" aria-label="標準項目">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▤</span><span>すべてのメモ</span><span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-item" data-view="trash"><span class="nav-icon">⌫</span><span>最近削除した項目</span><span class="nav-count" id="trashCount">0</span></button>
+      </nav>
+      <div class="folder-heading"><span>フォルダ</span><button class="tiny-button" id="folderAddInline" title="フォルダを追加" aria-label="フォルダを追加">＋</button></div>
+      <nav class="folder-list" id="folderList" aria-label="フォルダ一覧"></nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item utility-item" id="themeToggle"><span class="nav-icon" id="themeIcon">☾</span><span id="themeLabel">ダークモード</span></button>
+        <div class="data-actions">
+          <button class="utility-button" id="exportButton" title="JSONを書き出す">書き出す</button>
+          <button class="utility-button" id="importButton" title="JSONを読み込む">読み込む</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+        <div class="privacy-note"><span class="lock-icon">▣</span> データはこのブラウザ内に保存されます</div>
+      </div>
+    </aside>
+
+    <main class="notes-column" aria-label="メモ一覧">
+      <header class="list-header">
+        <div class="list-title-row"><div><div class="eyebrow" id="listEyebrow">iCloud</div><h1 id="listTitle">すべてのメモ</h1></div><button class="icon-button list-new-button" id="listNewNote" title="新規メモ">＋</button></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="検索" autocomplete="off" aria-label="メモを検索"><button id="clearSearch" type="button" aria-label="検索をクリア" title="クリア">×</button></label>
+        <div class="list-meta"><span id="resultCount">0件</span><span>更新日時順</span></div>
+      </header>
+      <section class="note-list" id="noteList" aria-live="polite"></section>
+    </main>
+
+    <section class="editor-column" aria-label="メモ編集">
+      <div class="editor-empty" id="editorEmpty"><div class="empty-document">▤</div><h2>メモを選択</h2><p>メモを選択するか、新規作成してください。</p><button class="primary-button" id="emptyNewNote">新規メモ</button></div>
+      <div class="editor-content" id="editorContent" hidden>
+        <header class="editor-header">
+          <div class="editor-toolbar-left">
+            <button class="icon-button" id="editorNewNote" title="新規メモ" aria-label="新規メモ">＋</button>
+            <button class="icon-button" id="pinButton" title="ピン留め" aria-label="ピン留め">☆</button>
+            <button class="icon-button" id="duplicateButton" title="メモを複製" aria-label="メモを複製">▣</button>
+            <button class="icon-button" id="moveButton" title="フォルダへ移動" aria-label="フォルダへ移動">↗</button>
+            <button class="icon-button danger-hover" id="deleteButton" title="メモを削除" aria-label="メモを削除">⌫</button>
+          </div>
+          <div class="save-indicator" id="saveStatus" aria-live="polite"><span class="save-dot"></span><span>保存済み</span></div>
+        </header>
+        <div class="editor-scroll" id="editorScroll">
+          <div class="editor-inner">
+            <input class="note-title-input" id="noteTitle" type="text" placeholder="タイトル" aria-label="メモのタイトル" maxlength="500">
+            <div class="note-date" id="noteDate"></div>
+            <div class="format-toolbar" role="toolbar" aria-label="書式設定">
+              <button class="format-button" data-command="bold" title="太字 (⌘B / Ctrl+B)" aria-label="太字"><b>B</b></button>
+              <button class="format-button" data-command="italic" title="斜体 (⌘I / Ctrl+I)" aria-label="斜体"><i>I</i></button>
+              <button class="format-button" data-command="underline" title="下線 (⌘U / Ctrl+U)" aria-label="下線"><u>U</u></button>
+              <button class="format-button" data-command="strikeThrough" title="取り消し線" aria-label="取り消し線"><s>S</s></button>
+              <span class="toolbar-separator"></span>
+              <button class="format-button text-format" data-block="h2" title="見出し" aria-label="見出し">H</button>
+              <button class="format-button" data-command="insertUnorderedList" title="箇条書き" aria-label="箇条書き">•≡</button>
+              <button class="format-button" data-command="insertOrderedList" title="番号付きリスト" aria-label="番号付きリスト">1≡</button>
+              <button class="format-button" id="checklistButton" title="チェックリスト" aria-label="チェックリスト">☑</button>
+              <span class="toolbar-separator"></span>
+              <button class="format-button" id="linkButton" title="リンクを挿入" aria-label="リンクを挿入">↗</button>
+              <button class="format-button" id="removeFormatButton" title="書式をクリア" aria-label="書式をクリア">Tx</button>
+            </div>
+            <div class="note-body" id="noteBody" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="メモ本文" data-placeholder="ここからメモを入力..."></div>
+          </div>
+        </div>
+        <footer class="editor-footer"><span id="wordStats">0文字 · 空白除外 0 · 0単語</span><span id="lastSavedAt"> </span></footer>
+      </div>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="importDialog" class="app-dialog">
+    <form method="dialog" id="importDialogForm">
+      <h2>データを読み込む</h2><p id="importSummary">JSONファイルを確認しました。</p>
+      <label class="radio-option"><input type="radio" name="importMode" value="merge" checked><span><strong>追加する</strong><small>既存のメモを残し、読み込んだ内容を追加します。</small></span></label>
+      <label class="radio-option"><input type="radio" name="importMode" value="replace"><span><strong>上書きする</strong><small>現在のメモ・フォルダを読み込んだ内容に置き換えます。</small></span></label>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">キャンセル</button><button class="primary-button" id="confirmImport" value="default">読み込む</button></div>
+    </form>
+  </dialog>
+  <dialog id="textDialog" class="app-dialog">
+    <form method="dialog" id="textDialogForm"><h2 id="textDialogTitle">フォルダ名</h2><input id="textDialogInput" class="dialog-input" type="text" maxlength="100" required><div class="dialog-actions"><button class="secondary-button" value="cancel">キャンセル</button><button class="primary-button" id="textDialogConfirm" value="default">保存</button></div></form>
+  </dialog>
+</body>
+</html>
