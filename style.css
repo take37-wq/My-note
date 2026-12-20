@@ -198,7 +198,10 @@ button{color:inherit}
   padding:4px 3px;
 }
 
-.utility-button:hover{color:var(--text);text-decoration:underline}
+.utility-button:hover{
+  color:var(--text);
+  text-decoration:underline;
+}
 
 .privacy-note{
   font-size:10px;
@@ -377,11 +380,11 @@ button{color:inherit}
 
 .editor-column{
   min-width:0;
+  min-height:0;
   display:flex;
   flex-direction:column;
   background:var(--editor);
   position:relative;
-  min-height:0;
 }
 
 .editor-empty{
@@ -395,7 +398,11 @@ button{color:inherit}
   padding:30px;
 }
 
-.empty-document{font-size:47px;color:#c7a45c;margin-bottom:13px}
+.empty-document{
+  font-size:47px;
+  color:#c7a45c;
+  margin-bottom:13px;
+}
 
 .editor-empty h2{
   font-size:17px;
@@ -404,7 +411,10 @@ button{color:inherit}
   margin:0 0 7px;
 }
 
-.editor-empty p{font-size:12px;margin:0 0 17px}
+.editor-empty p{
+  font-size:12px;
+  margin:0 0 17px;
+}
 
 .primary-button,.secondary-button{
   border:0;
@@ -420,6 +430,7 @@ button{color:inherit}
 .primary-button:hover{filter:brightness(.95)}
 .secondary-button{background:var(--hover);color:var(--text)}
 
+/* エディター全体 */
 .editor-content{
   height:100%;
   display:flex;
@@ -439,7 +450,6 @@ button{color:inherit}
 }
 
 .editor-toolbar-left{display:flex;gap:5px}
-
 .editor-toolbar-left .icon-button{font-size:17px}
 .editor-toolbar-left .danger-hover:hover{color:var(--danger)}
 
@@ -468,7 +478,7 @@ button{color:inherit}
 
 @keyframes pulse{50%{opacity:.3}}
 
-/* エディター全体は固定 */
+/* スクロール領域の外枠 */
 .editor-scroll{
   flex:1;
   min-height:0;
@@ -477,7 +487,7 @@ button{color:inherit}
   flex-direction:column;
 }
 
-/* タイトル・日付・ツールバーを含む外枠 */
+/* タイトル・日付・ツールバー・本文の配置 */
 .editor-inner{
   width:100%;
   max-width:850px;
@@ -550,7 +560,7 @@ button{color:inherit}
   margin:0 5px;
 }
 
-/* ★ メモ本文だけスクロール */
+/* メモ本文だけをスクロール */
 .note-body{
   outline:0;
   min-height:0;
@@ -561,34 +571,23 @@ button{color:inherit}
   color:var(--text);
   overflow-wrap:anywhere;
   white-space:normal;
-
   overflow-y:auto;
   overflow-x:hidden;
-
   overscroll-behavior:contain;
   scrollbar-width:thin;
   scrollbar-color:var(--muted) transparent;
-
   padding:0 5px 30px 0;
 }
 
-/* Chrome・Safariのスクロールバー */
-.note-body::-webkit-scrollbar{
-  width:7px;
-}
-
-.note-body::-webkit-scrollbar-track{
-  background:transparent;
-}
+.note-body::-webkit-scrollbar{width:7px}
+.note-body::-webkit-scrollbar-track{background:transparent}
 
 .note-body::-webkit-scrollbar-thumb{
   background:#bdbdc3;
   border-radius:10px;
 }
 
-.note-body::-webkit-scrollbar-thumb:hover{
-  background:#929298;
-}
+.note-body::-webkit-scrollbar-thumb:hover{background:#929298}
 
 .note-body:empty:before{
   content:attr(data-placeholder);
@@ -608,7 +607,6 @@ button{color:inherit}
 }
 
 .note-body p{margin:.45em 0}
-
 .note-body ul,.note-body ol{padding-left:1.7em}
 .note-body li{padding-left:.15em}
 
@@ -642,6 +640,7 @@ button{color:inherit}
   text-decoration:line-through;
 }
 
+/* 下部ステータスバー固定 */
 .editor-footer{
   height:35px;
   flex-shrink:0;
@@ -688,7 +687,11 @@ button{color:inherit}
   cursor:pointer;
 }
 
-.radio-option input{margin-top:3px;accent-color:#d49a22}
+.radio-option input{
+  margin-top:3px;
+  accent-color:#d49a22;
+}
+
 .radio-option span{display:grid;gap:4px}
 .radio-option strong{font-size:12px}
 .radio-option small{font-size:10px;color:var(--muted)}
@@ -742,6 +745,7 @@ button{color:inherit}
   to{opacity:1;transform:translateY(0)}
 }
 
+/* サイドバー折りたたみ */
 .sidebar-collapsed{
   grid-template-columns:0 minmax(245px,310px) minmax(360px,1fr);
 }
@@ -757,6 +761,7 @@ button{color:inherit}
 
 .sidebar-collapsed .notes-column{border-left:0}
 
+/* 画面幅1050px以下 */
 @media(max-width:1050px){
   .app-shell{
     grid-template-columns:205px minmax(230px,265px) minmax(330px,1fr);
@@ -766,10 +771,15 @@ button{color:inherit}
     grid-template-columns:0 minmax(225px,255px) minmax(330px,1fr);
   }
 
-  .editor-inner{padding-left:30px;padding-right:30px}
+  .editor-inner{
+    padding-left:30px;
+    padding-right:30px;
+  }
+
   .editor-header{padding:0 15px}
 }
 
+/* 画面幅820px以下 */
 @media(max-width:820px){
   .app-shell{
     grid-template-columns:190px minmax(210px,235px) minmax(300px,1fr);
@@ -783,6 +793,7 @@ button{color:inherit}
   .format-button{min-width:27px;padding:0 5px}
 }
 
+/* アニメーション軽減設定 */
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
     animation-duration:.01ms!important;
@@ -791,7 +802,7 @@ button{color:inherit}
   }
 }
 
-/* Dark theme tokens */
+/* ダークモード */
 [data-theme="dark"]{
   color-scheme:dark;
   --bg:#242426;
